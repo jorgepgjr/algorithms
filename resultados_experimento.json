@@ -1,0 +1,92 @@
+[
+  {
+    "n": 5,
+    "backtracking": {
+      "tempoMs": 0.0998,
+      "pesoMaximo": 193,
+      "status": "sucesso"
+    },
+    "guloso": {
+      "tempoMs": 0.0475,
+      "pesoCaminho": 193,
+      "status": "sucesso"
+    },
+    "aco": {
+      "tempoMs": 7.5917,
+      "pesoCaminho": 193,
+      "status": "sucesso"
+    }
+  },
+  {
+    "n": 8,
+    "backtracking": {
+      "tempoMs": 0.4982,
+      "pesoMaximo": 593,
+      "status": "sucesso"
+    },
+    "guloso": {
+      "tempoMs": 0.0123,
+      "pesoCaminho": 352,
+      "status": "sucesso"
+    },
+    "aco": {
+      "tempoMs": 8.2473,
+      "pesoCaminho": 593,
+      "status": "sucesso"
+    }
+  },
+  {
+    "n": 10,
+    "backtracking": {
+      "tempoMs": 7.0582,
+      "pesoMaximo": 710,
+      "status": "sucesso"
+    },
+    "guloso": {
+      "tempoMs": 0.0233,
+      "pesoCaminho": 694,
+      "status": "sucesso"
+    },
+    "aco": {
+      "tempoMs": 4.6185,
+      "pesoCaminho": 694,
+      "status": "sucesso"
+    }
+  },
+  {
+    "n": 12,
+    "backtracking": {
+      "tempoMs": 588.9339,
+      "pesoMaximo": 1017,
+      "status": "sucesso"
+    },
+    "guloso": {
+      "tempoMs": 0.0153,
+      "pesoCaminho": 764,
+      "status": "sucesso"
+    },
+    "aco": {
+      "tempoMs": 5.4375,
+      "pesoCaminho": 984,
+      "status": "sucesso"
+    }
+  },
+  {
+    "n": 15,
+    "backtracking": {
+      "tempoMs": null,
+      "pesoMaximo": null,
+      "status": "timeout"
+    },
+    "guloso": {
+      "tempoMs": 0.0443,
+      "pesoCaminho": 1203,
+      "status": "sucesso"
+    },
+    "aco": {
+      "tempoMs": 13.8019,
+      "pesoCaminho": 1188,
+      "status": "sucesso"
+    }
+  }
+]
