@@ -168,32 +168,4 @@ Este script exibirá as médias das rodadas no console e salvará os resultados 
 ---
 
 ### 6. Dashboard de Resultados (Visualização Interativa)
-Para visualizar os resultados de forma gráfica e interativa (utilizando Chart.js) e em um design responsivo de alta qualidade estética, criamos o painel `index.html`.
-
-#### Como Executar Localmente:
-Devido às políticas de segurança do navegador (CORS), requisições HTTP locais a arquivos via protocolo `file://` (abrir o arquivo diretamente com clique duplo) são bloqueadas. Para carregar o arquivo real de resultados (`resultados_experimento_multi.json`):
-
-1. Inicialize um servidor web local na pasta raiz do projeto:
-   ```bash
-   # Com Node/npm
-   npx serve
-   
-   # Ou com Python
-   python3 -m http.server 8000
-   ```
-2. Acesse o endereço indicado no terminal (ex: `http://localhost:3000` ou `http://localhost:8000`).
-
-*Nota: Caso abra o arquivo diretamente, o dashboard exibirá um aviso informativo estético e utilizará dados de simulação de fallback embutidos para exibição.*
-
-#### Como Hospedar no GitHub Pages:
-Este projeto foi estruturado para ser hospedado diretamente no GitHub Pages sem etapas adicionais de compilação:
-
-1. Faça o envio (push) deste repositório para o GitHub.
-2. Acesse as **Settings** (Configurações) do seu repositório no site do GitHub.
-3. No menu lateral esquerdo, clique em **Pages** (dentro do grupo *Code and automation*).
-4. Sob **Build and deployment**, selecione:
-   - **Source**: Deploy from a branch
-   - **Branch**: `main` (ou a branch principal utilizada)
-   - **Folder**: `/ (root)`
-5. Clique em **Save**.
-6. Após alguns instantes, o GitHub fornecerá a URL pública do seu dashboard (ex: `https://<usuario>.github.io/<repositorio>/`).
+Para visualizar os resultados de forma gráfica e interativa  abara o `index.html`.
