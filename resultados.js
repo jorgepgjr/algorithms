@@ -6,143 +6,143 @@ const rawData = [
       {
         "rodada": 1,
         "backtracking": {
-          "tempoMs": 0.23,
-          "pesoMaximo": 266,
+          "tempoMs": 0.3173,
+          "pesoMaximo": 282,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0446,
-          "pesoCaminho": 266,
+          "tempoMs": 0.0608,
+          "pesoCaminho": 282,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 9.7961,
-          "pesoCaminho": 266,
+          "tempoMs": 4.3287,
+          "pesoCaminho": 282,
           "status": "sucesso"
         }
       },
       {
         "rodada": 2,
         "backtracking": {
-          "tempoMs": 0.0111,
-          "pesoMaximo": 270,
+          "tempoMs": 0.0123,
+          "pesoMaximo": 222,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.006,
-          "pesoCaminho": 219,
+          "tempoMs": 0.0065,
+          "pesoCaminho": 222,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 8.8165,
-          "pesoCaminho": 270,
+          "tempoMs": 2.8323,
+          "pesoCaminho": 222,
           "status": "sucesso"
         }
       },
       {
         "rodada": 3,
         "backtracking": {
-          "tempoMs": 0.0085,
-          "pesoMaximo": 218,
+          "tempoMs": 0.009,
+          "pesoMaximo": 336,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0022,
-          "pesoCaminho": 136,
+          "tempoMs": 0.0039,
+          "pesoCaminho": 336,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 7.1888,
-          "pesoCaminho": 218,
+          "tempoMs": 1.8146,
+          "pesoCaminho": 336,
           "status": "sucesso"
         }
       },
       {
         "rodada": 4,
         "backtracking": {
-          "tempoMs": 0.0086,
-          "pesoMaximo": 216,
+          "tempoMs": 0.0083,
+          "pesoMaximo": 264,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0017,
-          "pesoCaminho": 138,
+          "tempoMs": 0.0027,
+          "pesoCaminho": 264,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 6.835,
-          "pesoCaminho": 202,
+          "tempoMs": 2.912,
+          "pesoCaminho": 264,
           "status": "sucesso"
         }
       },
       {
         "rodada": 5,
         "backtracking": {
-          "tempoMs": 0.0189,
-          "pesoMaximo": 219,
+          "tempoMs": 0.0105,
+          "pesoMaximo": 218,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0017,
-          "pesoCaminho": 112,
+          "tempoMs": 0.0037,
+          "pesoCaminho": 218,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 4.5693,
-          "pesoCaminho": 219,
+          "tempoMs": 1.3135,
+          "pesoCaminho": 218,
           "status": "sucesso"
         }
       },
       {
         "rodada": 6,
         "backtracking": {
-          "tempoMs": 0.0191,
-          "pesoMaximo": 235,
+          "tempoMs": 0.0074,
+          "pesoMaximo": 247,
           "status": "sucesso"
         },
         "guloso": {
           "tempoMs": 0.0025,
-          "pesoCaminho": 107,
+          "pesoCaminho": 206,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 2.3625,
-          "pesoCaminho": 235,
+          "tempoMs": 1.106,
+          "pesoCaminho": 247,
           "status": "sucesso"
         }
       },
       {
         "rodada": 7,
         "backtracking": {
-          "tempoMs": 0.0133,
-          "pesoMaximo": 353,
+          "tempoMs": 0.007,
+          "pesoMaximo": 199,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0021,
-          "pesoCaminho": 219,
+          "tempoMs": 0.0022,
+          "pesoCaminho": 165,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 2.0583,
-          "pesoCaminho": 353,
+          "tempoMs": 1.0884,
+          "pesoCaminho": 199,
           "status": "sucesso"
         }
       },
       {
         "rodada": 8,
         "backtracking": {
-          "tempoMs": 0.0175,
+          "tempoMs": 0.007,
           "pesoMaximo": 280,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0019,
-          "pesoCaminho": 138,
+          "tempoMs": 0.002,
+          "pesoCaminho": 264,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 1.6794,
+          "tempoMs": 1.1738,
           "pesoCaminho": 280,
           "status": "sucesso"
         }
@@ -150,36 +150,36 @@ const rawData = [
       {
         "rodada": 9,
         "backtracking": {
-          "tempoMs": 0.0275,
-          "pesoMaximo": 194,
+          "tempoMs": 0.0106,
+          "pesoMaximo": 222,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0032,
-          "pesoCaminho": 194,
+          "tempoMs": 0.006,
+          "pesoCaminho": 205,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 1.855,
-          "pesoCaminho": 194,
+          "tempoMs": 1.0572,
+          "pesoCaminho": 222,
           "status": "sucesso"
         }
       },
       {
         "rodada": 10,
         "backtracking": {
-          "tempoMs": 0.0149,
-          "pesoMaximo": 234,
+          "tempoMs": 0.0248,
+          "pesoMaximo": 296,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0029,
-          "pesoCaminho": 226,
+          "tempoMs": 0.0056,
+          "pesoCaminho": 296,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 2.0927,
-          "pesoCaminho": 234,
+          "tempoMs": 1.0659,
+          "pesoCaminho": 296,
           "status": "sucesso"
         }
       }
@@ -192,53 +192,53 @@ const rawData = [
       {
         "rodada": 1,
         "backtracking": {
-          "tempoMs": 0.1205,
-          "pesoMaximo": 580,
+          "tempoMs": 0.3136,
+          "pesoMaximo": 544,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0049,
-          "pesoCaminho": 356,
+          "tempoMs": 0.0057,
+          "pesoCaminho": 475,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 4.4455,
-          "pesoCaminho": 580,
+          "tempoMs": 2.6077,
+          "pesoCaminho": 544,
           "status": "sucesso"
         }
       },
       {
         "rodada": 2,
         "backtracking": {
-          "tempoMs": 0.1397,
-          "pesoMaximo": 518,
+          "tempoMs": 0.1112,
+          "pesoMaximo": 562,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0054,
-          "pesoCaminho": 279,
+          "tempoMs": 0.0053,
+          "pesoCaminho": 533,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 4.486,
-          "pesoCaminho": 518,
+          "tempoMs": 2.4808,
+          "pesoCaminho": 562,
           "status": "sucesso"
         }
       },
       {
         "rodada": 3,
         "backtracking": {
-          "tempoMs": 0.1183,
+          "tempoMs": 0.0872,
           "pesoMaximo": 569,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0058,
-          "pesoCaminho": 511,
+          "tempoMs": 0.0036,
+          "pesoCaminho": 533,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 4.5293,
+          "tempoMs": 2.414,
           "pesoCaminho": 569,
           "status": "sucesso"
         }
@@ -246,126 +246,126 @@ const rawData = [
       {
         "rodada": 4,
         "backtracking": {
-          "tempoMs": 0.1106,
-          "pesoMaximo": 555,
+          "tempoMs": 0.0816,
+          "pesoMaximo": 590,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0052,
-          "pesoCaminho": 495,
+          "tempoMs": 0.0034,
+          "pesoCaminho": 590,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 4.3186,
-          "pesoCaminho": 555,
+          "tempoMs": 2.3863,
+          "pesoCaminho": 590,
           "status": "sucesso"
         }
       },
       {
         "rodada": 5,
         "backtracking": {
-          "tempoMs": 0.1048,
-          "pesoMaximo": 607,
+          "tempoMs": 0.1165,
+          "pesoMaximo": 590,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0032,
-          "pesoCaminho": 455,
+          "tempoMs": 0.0035,
+          "pesoCaminho": 522,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 4.0737,
-          "pesoCaminho": 607,
+          "tempoMs": 2.4115,
+          "pesoCaminho": 590,
           "status": "sucesso"
         }
       },
       {
         "rodada": 6,
         "backtracking": {
-          "tempoMs": 0.1046,
-          "pesoMaximo": 489,
+          "tempoMs": 0.0795,
+          "pesoMaximo": 538,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0024,
-          "pesoCaminho": 220,
+          "tempoMs": 0.0034,
+          "pesoCaminho": 519,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 3.983,
-          "pesoCaminho": 489,
+          "tempoMs": 2.4441,
+          "pesoCaminho": 538,
           "status": "sucesso"
         }
       },
       {
         "rodada": 7,
         "backtracking": {
-          "tempoMs": 0.1044,
-          "pesoMaximo": 588,
+          "tempoMs": 0.0789,
+          "pesoMaximo": 418,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.002,
-          "pesoCaminho": 191,
+          "tempoMs": 0.0034,
+          "pesoCaminho": 355,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 2.0638,
-          "pesoCaminho": 588,
+          "tempoMs": 2.5992,
+          "pesoCaminho": 418,
           "status": "sucesso"
         }
       },
       {
         "rodada": 8,
         "backtracking": {
-          "tempoMs": 0.098,
-          "pesoMaximo": 490,
+          "tempoMs": 0.0825,
+          "pesoMaximo": 553,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0032,
-          "pesoCaminho": 435,
+          "tempoMs": 0.007,
+          "pesoCaminho": 499,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 2.157,
-          "pesoCaminho": 488,
+          "tempoMs": 2.5214,
+          "pesoCaminho": 553,
           "status": "sucesso"
         }
       },
       {
         "rodada": 9,
         "backtracking": {
-          "tempoMs": 0.0941,
-          "pesoMaximo": 500,
+          "tempoMs": 0.0803,
+          "pesoMaximo": 558,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0018,
-          "pesoCaminho": 222,
+          "tempoMs": 0.004,
+          "pesoCaminho": 553,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 2.1173,
-          "pesoCaminho": 500,
+          "tempoMs": 2.4482,
+          "pesoCaminho": 558,
           "status": "sucesso"
         }
       },
       {
         "rodada": 10,
         "backtracking": {
-          "tempoMs": 0.0939,
-          "pesoMaximo": 527,
+          "tempoMs": 0.0803,
+          "pesoMaximo": 474,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0032,
-          "pesoCaminho": 503,
+          "tempoMs": 0.0067,
+          "pesoCaminho": 436,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 2.1098,
-          "pesoCaminho": 527,
+          "tempoMs": 2.4818,
+          "pesoCaminho": 474,
           "status": "sucesso"
         }
       }
@@ -378,107 +378,107 @@ const rawData = [
       {
         "rodada": 1,
         "backtracking": {
-          "tempoMs": 8.1472,
-          "pesoMaximo": 723,
+          "tempoMs": 5.8839,
+          "pesoMaximo": 709,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.033,
-          "pesoCaminho": 535,
+          "tempoMs": 0.0078,
+          "pesoCaminho": 671,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 4.2923,
-          "pesoCaminho": 723,
+          "tempoMs": 4.1921,
+          "pesoCaminho": 709,
           "status": "sucesso"
         }
       },
       {
         "rodada": 2,
         "backtracking": {
-          "tempoMs": 6.4345,
-          "pesoMaximo": 672,
+          "tempoMs": 5.0897,
+          "pesoMaximo": 753,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0125,
-          "pesoCaminho": 650,
+          "tempoMs": 0.0257,
+          "pesoCaminho": 712,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 3.6114,
-          "pesoCaminho": 672,
+          "tempoMs": 3.6747,
+          "pesoCaminho": 753,
           "status": "sucesso"
         }
       },
       {
         "rodada": 3,
         "backtracking": {
-          "tempoMs": 6.108,
-          "pesoMaximo": 763,
+          "tempoMs": 5.258,
+          "pesoMaximo": 730,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0071,
-          "pesoCaminho": 717,
+          "tempoMs": 0.0058,
+          "pesoCaminho": 671,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 3.4982,
-          "pesoCaminho": 761,
+          "tempoMs": 3.6895,
+          "pesoCaminho": 730,
           "status": "sucesso"
         }
       },
       {
         "rodada": 4,
         "backtracking": {
-          "tempoMs": 6.086,
-          "pesoMaximo": 710,
+          "tempoMs": 5.1578,
+          "pesoMaximo": 690,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0061,
-          "pesoCaminho": 472,
+          "tempoMs": 0.0034,
+          "pesoCaminho": 668,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 3.503,
-          "pesoCaminho": 696,
+          "tempoMs": 3.8789,
+          "pesoCaminho": 690,
           "status": "sucesso"
         }
       },
       {
         "rodada": 5,
         "backtracking": {
-          "tempoMs": 6.0333,
-          "pesoMaximo": 748,
+          "tempoMs": 5.5731,
+          "pesoMaximo": 671,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0059,
-          "pesoCaminho": 592,
+          "tempoMs": 0.0077,
+          "pesoCaminho": 633,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 3.4722,
-          "pesoCaminho": 736,
+          "tempoMs": 4.147,
+          "pesoCaminho": 670,
           "status": "sucesso"
         }
       },
       {
         "rodada": 6,
         "backtracking": {
-          "tempoMs": 5.978,
-          "pesoMaximo": 808,
+          "tempoMs": 5.2503,
+          "pesoMaximo": 791,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0038,
-          "pesoCaminho": 560,
+          "tempoMs": 0.0065,
+          "pesoCaminho": 791,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 3.3967,
+          "tempoMs": 3.6204,
           "pesoCaminho": 791,
           "status": "sucesso"
         }
@@ -486,72 +486,72 @@ const rawData = [
       {
         "rodada": 7,
         "backtracking": {
-          "tempoMs": 6.0182,
-          "pesoMaximo": 798,
+          "tempoMs": 5.3717,
+          "pesoMaximo": 751,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0015,
-          "pesoCaminho": 182,
+          "tempoMs": 0.0066,
+          "pesoCaminho": 723,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 3.4199,
-          "pesoCaminho": 798,
+          "tempoMs": 3.682,
+          "pesoCaminho": 751,
           "status": "sucesso"
         }
       },
       {
         "rodada": 8,
         "backtracking": {
-          "tempoMs": 6.0151,
-          "pesoMaximo": 696,
+          "tempoMs": 5.1496,
+          "pesoMaximo": 715,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0026,
-          "pesoCaminho": 243,
+          "tempoMs": 0.0029,
+          "pesoCaminho": 678,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 3.3618,
-          "pesoCaminho": 696,
+          "tempoMs": 3.6117,
+          "pesoCaminho": 715,
           "status": "sucesso"
         }
       },
       {
         "rodada": 9,
         "backtracking": {
-          "tempoMs": 6.0043,
-          "pesoMaximo": 694,
+          "tempoMs": 5.309,
+          "pesoMaximo": 806,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0022,
-          "pesoCaminho": 268,
+          "tempoMs": 0.006,
+          "pesoCaminho": 634,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 3.2597,
-          "pesoCaminho": 694,
+          "tempoMs": 3.6296,
+          "pesoCaminho": 806,
           "status": "sucesso"
         }
       },
       {
         "rodada": 10,
         "backtracking": {
-          "tempoMs": 6.0424,
-          "pesoMaximo": 776,
+          "tempoMs": 5.0671,
+          "pesoMaximo": 807,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0049,
-          "pesoCaminho": 642,
+          "tempoMs": 0.0031,
+          "pesoCaminho": 780,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 3.4835,
-          "pesoCaminho": 776,
+          "tempoMs": 4.0532,
+          "pesoCaminho": 807,
           "status": "sucesso"
         }
       }
@@ -564,180 +564,180 @@ const rawData = [
       {
         "rodada": 1,
         "backtracking": {
-          "tempoMs": 616.1581,
-          "pesoMaximo": 993,
+          "tempoMs": 540.1543,
+          "pesoMaximo": 970,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0154,
-          "pesoCaminho": 729,
+          "tempoMs": 0.011,
+          "pesoCaminho": 885,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 4.9268,
-          "pesoCaminho": 953,
+          "tempoMs": 5.3909,
+          "pesoCaminho": 966,
           "status": "sucesso"
         }
       },
       {
         "rodada": 2,
         "backtracking": {
-          "tempoMs": 613.0347,
-          "pesoMaximo": 879,
+          "tempoMs": 531.3043,
+          "pesoMaximo": 918,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0123,
-          "pesoCaminho": 274,
+          "tempoMs": 0.0105,
+          "pesoCaminho": 828,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 4.992,
-          "pesoCaminho": 821,
+          "tempoMs": 5.4396,
+          "pesoCaminho": 890,
           "status": "sucesso"
         }
       },
       {
         "rodada": 3,
         "backtracking": {
-          "tempoMs": 615.6748,
-          "pesoMaximo": 928,
+          "tempoMs": 531.5232,
+          "pesoMaximo": 876,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0142,
-          "pesoCaminho": 481,
+          "tempoMs": 0.0112,
+          "pesoCaminho": 747,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 4.9243,
-          "pesoCaminho": 896,
+          "tempoMs": 5.4011,
+          "pesoCaminho": 873,
           "status": "sucesso"
         }
       },
       {
         "rodada": 4,
         "backtracking": {
-          "tempoMs": 621.5238,
-          "pesoMaximo": 973,
+          "tempoMs": 535.982,
+          "pesoMaximo": 924,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.015,
-          "pesoCaminho": 669,
+          "tempoMs": 0.01,
+          "pesoCaminho": 871,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 5.0974,
-          "pesoCaminho": 964,
+          "tempoMs": 5.203,
+          "pesoCaminho": 887,
           "status": "sucesso"
         }
       },
       {
         "rodada": 5,
         "backtracking": {
-          "tempoMs": 617.9376,
-          "pesoMaximo": 965,
+          "tempoMs": 538.9716,
+          "pesoMaximo": 882,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.019,
-          "pesoCaminho": 896,
+          "tempoMs": 0.011,
+          "pesoCaminho": 827,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 4.995,
-          "pesoCaminho": 956,
+          "tempoMs": 5.4025,
+          "pesoCaminho": 839,
           "status": "sucesso"
         }
       },
       {
         "rodada": 6,
         "backtracking": {
-          "tempoMs": 613.2387,
-          "pesoMaximo": 974,
+          "tempoMs": 539.2808,
+          "pesoMaximo": 980,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0238,
-          "pesoCaminho": 542,
+          "tempoMs": 0.013,
+          "pesoCaminho": 980,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 5.0316,
-          "pesoCaminho": 928,
+          "tempoMs": 5.4398,
+          "pesoCaminho": 980,
           "status": "sucesso"
         }
       },
       {
         "rodada": 7,
         "backtracking": {
-          "tempoMs": 612.6933,
-          "pesoMaximo": 998,
+          "tempoMs": 537.4621,
+          "pesoMaximo": 844,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0463,
-          "pesoCaminho": 911,
+          "tempoMs": 0.0094,
+          "pesoCaminho": 745,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 4.9251,
-          "pesoCaminho": 962,
+          "tempoMs": 5.3433,
+          "pesoCaminho": 844,
           "status": "sucesso"
         }
       },
       {
         "rodada": 8,
         "backtracking": {
-          "tempoMs": 616.5132,
-          "pesoMaximo": 927,
+          "tempoMs": 536.0189,
+          "pesoMaximo": 969,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0088,
-          "pesoCaminho": 557,
+          "tempoMs": 0.0101,
+          "pesoCaminho": 917,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 4.8667,
-          "pesoCaminho": 887,
+          "tempoMs": 5.746,
+          "pesoCaminho": 929,
           "status": "sucesso"
         }
       },
       {
         "rodada": 9,
         "backtracking": {
-          "tempoMs": 612.1674,
-          "pesoMaximo": 891,
+          "tempoMs": 602.8361,
+          "pesoMaximo": 965,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0074,
-          "pesoCaminho": 781,
+          "tempoMs": 0.0105,
+          "pesoCaminho": 922,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 4.7928,
-          "pesoCaminho": 869,
+          "tempoMs": 5.335,
+          "pesoCaminho": 961,
           "status": "sucesso"
         }
       },
       {
         "rodada": 10,
         "backtracking": {
-          "tempoMs": 615.5597,
-          "pesoMaximo": 972,
+          "tempoMs": 537.4014,
+          "pesoMaximo": 915,
           "status": "sucesso"
         },
         "guloso": {
-          "tempoMs": 0.0073,
-          "pesoCaminho": 483,
+          "tempoMs": 0.0105,
+          "pesoCaminho": 879,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 4.9828,
-          "pesoCaminho": 920,
+          "tempoMs": 5.7335,
+          "pesoCaminho": 911,
           "status": "sucesso"
         }
       }
@@ -755,13 +755,13 @@ const rawData = [
           "status": "timeout"
         },
         "guloso": {
-          "tempoMs": 0.113,
-          "pesoCaminho": 1048,
+          "tempoMs": 0.025,
+          "pesoCaminho": 1126,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 13.3479,
-          "pesoCaminho": 1106,
+          "tempoMs": 9.2321,
+          "pesoCaminho": 1242,
           "status": "sucesso"
         }
       },
@@ -773,13 +773,13 @@ const rawData = [
           "status": "timeout"
         },
         "guloso": {
-          "tempoMs": 0.0017,
-          "pesoCaminho": 296,
+          "tempoMs": 0.006,
+          "pesoCaminho": 1054,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 7.7243,
-          "pesoCaminho": 1223,
+          "tempoMs": 8.5115,
+          "pesoCaminho": 1122,
           "status": "sucesso"
         }
       },
@@ -791,13 +791,13 @@ const rawData = [
           "status": "timeout"
         },
         "guloso": {
-          "tempoMs": 0.0045,
-          "pesoCaminho": 980,
+          "tempoMs": 0.0053,
+          "pesoCaminho": 1202,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 7.5326,
-          "pesoCaminho": 1172,
+          "tempoMs": 8.6343,
+          "pesoCaminho": 1257,
           "status": "sucesso"
         }
       },
@@ -809,13 +809,13 @@ const rawData = [
           "status": "timeout"
         },
         "guloso": {
-          "tempoMs": 0.0034,
-          "pesoCaminho": 740,
+          "tempoMs": 0.0048,
+          "pesoCaminho": 1120,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 6.896,
-          "pesoCaminho": 1073,
+          "tempoMs": 8.6137,
+          "pesoCaminho": 1200,
           "status": "sucesso"
         }
       },
@@ -827,13 +827,13 @@ const rawData = [
           "status": "timeout"
         },
         "guloso": {
-          "tempoMs": 0.0033,
-          "pesoCaminho": 767,
+          "tempoMs": 0.0052,
+          "pesoCaminho": 1203,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 7.0183,
-          "pesoCaminho": 1225,
+          "tempoMs": 8.5846,
+          "pesoCaminho": 1174,
           "status": "sucesso"
         }
       },
@@ -845,13 +845,13 @@ const rawData = [
           "status": "timeout"
         },
         "guloso": {
-          "tempoMs": 0.004,
-          "pesoCaminho": 964,
+          "tempoMs": 0.0057,
+          "pesoCaminho": 1059,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 7.1893,
-          "pesoCaminho": 1234,
+          "tempoMs": 8.2283,
+          "pesoCaminho": 1184,
           "status": "sucesso"
         }
       },
@@ -863,13 +863,13 @@ const rawData = [
           "status": "timeout"
         },
         "guloso": {
-          "tempoMs": 0.0051,
-          "pesoCaminho": 1060,
+          "tempoMs": 0.0053,
+          "pesoCaminho": 1181,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 7.1454,
-          "pesoCaminho": 1099,
+          "tempoMs": 8.177,
+          "pesoCaminho": 1229,
           "status": "sucesso"
         }
       },
@@ -881,13 +881,13 @@ const rawData = [
           "status": "timeout"
         },
         "guloso": {
-          "tempoMs": 0.0051,
-          "pesoCaminho": 1170,
+          "tempoMs": 0.0055,
+          "pesoCaminho": 1119,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 7.2791,
-          "pesoCaminho": 1167,
+          "tempoMs": 8.1271,
+          "pesoCaminho": 1187,
           "status": "sucesso"
         }
       },
@@ -899,13 +899,13 @@ const rawData = [
           "status": "timeout"
         },
         "guloso": {
-          "tempoMs": 0.0027,
-          "pesoCaminho": 540,
+          "tempoMs": 0.0057,
+          "pesoCaminho": 1113,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 7.2198,
-          "pesoCaminho": 1196,
+          "tempoMs": 8.318,
+          "pesoCaminho": 1232,
           "status": "sucesso"
         }
       },
@@ -918,12 +918,12 @@ const rawData = [
         },
         "guloso": {
           "tempoMs": 0.0053,
-          "pesoCaminho": 1078,
+          "pesoCaminho": 1225,
           "status": "sucesso"
         },
         "aco": {
-          "tempoMs": 7.1866,
-          "pesoCaminho": 1112,
+          "tempoMs": 8.3102,
+          "pesoCaminho": 1225,
           "status": "sucesso"
         }
       }

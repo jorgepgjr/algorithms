@@ -70,6 +70,10 @@ function findLongestPathExact(graph, start, end, timeoutMs = 0) {
             for (let v = 0; v < n; v++) {
                 // Verificamos se há conexão (peso > 0) e se não visitamos o vizinho 'v' ainda.
                 if (u !== v && graph[u][v] > 0 && !visited[v]) {
+                    // Garante que o destino (end) seja o último nó visitado (visitando todos os outros n-1 nós antes)
+                    if (v === end && path.length !== n - 1) {
+                        continue;
+                    }
                     const edgeWeight = graph[u][v];
                     dfs(v, currentWeight + edgeWeight, path);
                 }

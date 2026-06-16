@@ -49,21 +49,28 @@ function findLongestPathACO(graph, start, end, options = {}) {
         for (let ant = 0; ant < numAnts; ant++) {
             const visited = new Set([start]);
             const path = [start];
-            let current = start;
-            let currentWeight = 0;
             
-            while (current !== end) {
+            // Função recursiva interna para construir o caminho de uma formiga
+            function constructPath(current, currentWeight) {
+                if (current === end) {
+                    return { current, currentWeight, success: (visited.size === n) };
+                }
+                
                 // Vértices não visitados e conectados (peso > 0)
                 const unvisited = [];
                 for (let v = 0; v < n; v++) {
                     if (v !== current && graph[current][v] > 0 && !visited.has(v)) {
+                        // Garante que o destino (end) seja o último nó visitado (visitando todos os outros n-1 nós antes)
+                        if (v === end && visited.size !== n - 1) {
+                            continue;
+                        }
                         unvisited.push(v);
                     }
                 }
                 
                 // Em grafos completos, sempre haverá ao menos o destino D no conjunto unvisited
                 if (unvisited.length === 0) {
-                    break; 
+                    return { current, currentWeight: -1, success: false }; 
                 }
                 
                 // Calcula as probabilidades de transição para cada vizinho não visitado
@@ -99,16 +106,18 @@ function findLongestPathACO(graph, start, end, options = {}) {
                 }
                 
                 // Transiciona para o novo nó
-                currentWeight += graph[current][nextNode];
-                current = nextNode;
-                path.push(current);
-                visited.add(current);
+                visited.add(nextNode);
+                path.push(nextNode);
+                
+                return constructPath(nextNode, currentWeight + graph[current][nextNode]);
             }
             
-            // Registra os resultados da formiga
-            if (current === end) {
+            const antResult = constructPath(start, 0);
+            
+            // Registra os resultados da formiga se atingiu o destino (visitando todos os nós)
+            if (antResult.success) {
                 paths.push(path);
-                weights.push(currentWeight);
+                weights.push(antResult.currentWeight);
             }
         }
         

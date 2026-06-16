@@ -25,15 +25,21 @@ function findLongestPathGreedy(graph, start, end) {
         throw new Error("Vértices de origem ou destino inválidos para o tamanho do grafo.");
     }
     
-    const visited = new Set();
+    const visited = new Set([start]);
     const path = [start];
-    let current = start;
-    let totalWeight = 0;
     
-    visited.add(start);
-    
-    // O algoritmo executa até que atinja o destino D
-    while (current !== end) {
+    // Função recursiva interna para busca gulosa
+    function search(current, totalWeight) {
+        if (current === end) {
+            // O algoritmo encerra ao atingir D (e visitando todos os n vértices)
+            const success = (visited.size === n);
+            return {
+                path: [...path],
+                weight: success ? totalWeight : -1,
+                success: success
+            };
+        }
+        
         let bestNeighbor = -1;
         let maxWeight = -1;
         
@@ -41,6 +47,10 @@ function findLongestPathGreedy(graph, start, end) {
         for (let neighbor = 0; neighbor < n; neighbor++) {
             // Verifica se o vizinho não foi visitado, se não é o próprio vértice e se há conexão (peso > 0)
             if (neighbor !== current && !visited.has(neighbor)) {
+                // Garante que o destino (end) seja o último nó visitado (visitando todos os outros n-1 nós antes)
+                if (neighbor === end && visited.size !== n - 1) {
+                    continue;
+                }
                 const weight = graph[current][neighbor];
                 // Busca pela aresta de maior peso
                 if (weight > 0 && weight > maxWeight) {
@@ -52,24 +62,21 @@ function findLongestPathGreedy(graph, start, end) {
         
         // Se não houver vizinhos não visitados disponíveis (beco sem saída)
         if (bestNeighbor === -1) {
-            break;
+            return {
+                path: [...path],
+                weight: -1,
+                success: false
+            };
         }
         
-        // Atualiza o vértice atual, peso total, caminho e marca como visitado
-        totalWeight += maxWeight;
-        current = bestNeighbor;
-        path.push(current);
-        visited.add(current);
+        // Atualiza estado de visitação e inicia passo recursivo
+        visited.add(bestNeighbor);
+        path.push(bestNeighbor);
+        
+        return search(bestNeighbor, totalWeight + maxWeight);
     }
     
-    // O algoritmo encerra quando atinge D ou quando fica preso
-    const success = (current === end);
-    
-    return {
-        path: path,
-        weight: success ? totalWeight : -1, // Retorna -1 se não conseguiu chegar ao destino
-        success: success
-    };
+    return search(start, 0);
 }
 
 // Execução direta via terminal para demonstração ou teste individual
