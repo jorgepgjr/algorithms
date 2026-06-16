@@ -1,5 +1,7 @@
 # Passeio Turístico Máximo (Caminho Mais Longo)
 
+📊 **Acesse o dashboard interativo de resultados online:** [https://jorgepgjr.github.io/algorithms/](https://jorgepgjr.github.io/algorithms/)
+
 Este projeto implementa e avalia experimentalmente duas abordagens na linguagem JavaScript para resolver o problema do **Passeio Turístico Máximo (Caminho Mais Longo)** em grafos completos com pesos gerados aleatoriamente de 1 a 100.
 
 ## Estrutura do Projeto
