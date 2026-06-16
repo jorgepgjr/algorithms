@@ -6,13 +6,18 @@
     <meta name="description" content="Dashboard comparativo para o problema do Passeio Turístico Máximo usando Backtracking, Algoritmo Guloso e Otimização por Colônia de Formigas (ACO).">
     <title>Passeio Turístico Máximo - Dashboard de Resultados</title>
     
-    <!-- Google Fonts -->
+    <!-- Google Fonts (Loaded asynchronously to prevent render blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap">
+    </noscript>
     
-    <!-- Chart.js via CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chart.js via CDN (deferred to prevent parser blocking) -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="resultados.js"></script>
 
     <style>
         :root {
@@ -39,14 +44,28 @@
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-color);
-            background-image: 
-                radial-gradient(at 10% 20%, rgba(168, 85, 247, 0.15) 0px, transparent 50%),
-                radial-gradient(at 90% 80%, rgba(59, 130, 246, 0.15) 0px, transparent 50%);
-            background-attachment: fixed;
             color: var(--text-main);
             min-height: 100vh;
             line-height: 1.6;
             padding: 2rem 1rem;
+            position: relative;
+        }
+
+        /* Optimize gradient background repaints: isolate on own GPU compositing layer */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(168, 85, 247, 0.15) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, rgba(59, 130, 246, 0.15) 0px, transparent 50%);
+            z-index: -1;
+            transform: translate3d(0, 0, 0);
+            will-change: transform;
+            pointer-events: none;
         }
 
         .container {
@@ -58,7 +77,7 @@
         header {
             text-align: center;
             margin-bottom: 3rem;
-            animation: fadeIn Down 0.8s ease-out;
+            animation: fadeInDown 0.8s ease-out;
         }
 
         h1 {
@@ -94,10 +113,12 @@
             border: 1px solid var(--card-border);
             border-radius: 16px;
             padding: 1.5rem;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
             transition: transform var(--transition-speed), border-color var(--transition-speed);
+            transform: translate3d(0, 0, 0);
+            will-change: transform;
         }
 
         .card:hover {
@@ -136,15 +157,14 @@
         /* Charts Section */
         .charts-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr;
             gap: 2rem;
             margin-bottom: 3rem;
         }
 
-        @media (max-width: 900px) {
-            .charts-grid {
-                grid-template-columns: 1fr;
-            }
+        .chart-element {
+            width: 100%;
+            height: 380px;
         }
 
         .chart-container {
@@ -152,10 +172,12 @@
             border: 1px solid var(--card-border);
             border-radius: 16px;
             padding: 1.5rem;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
             min-height: 400px;
+            transform: translate3d(0, 0, 0);
+            will-change: transform;
         }
 
         .chart-header {
@@ -177,10 +199,12 @@
             border: 1px solid var(--card-border);
             border-radius: 16px;
             padding: 2rem;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
             margin-bottom: 3rem;
+            transform: translate3d(0, 0, 0);
+            will-change: transform;
         }
 
         .explorer-header {
@@ -346,10 +370,10 @@
     </header>
 
     <!-- CORS Alert Box -->
-    <div id="cors-warning">
+    <div id="cors-warning" style="display: none;">
         <h3>⚠️ Bloqueio de CORS detectado localmente</h3>
-        <p>Como a página foi aberta por clique duplo direto no arquivo HTML (usando o protocolo <code>file://</code>), o navegador bloqueou o carregamento dos dados JSON. Para visualizar corretamente:</p>
-        <p style="margin-top: 0.75rem;">Abra o terminal na pasta deste projeto e execute: <code>npx serve</code> ou use a extensão <strong>Live Server</strong> no seu editor.</p>
+        <p>Como a página foi aberta diretamente pelo protocolo <code>file://</code>, o navegador bloqueou o carregamento dinâmico do JSON. Para visualizar corretamente:</p>
+        <p style="margin-top: 0.75rem;">Abra o terminal na pasta deste projeto e execute: <code>python3 -m http.server 8080</code> ou use outra ferramenta de servidor local.</p>
     </div>
 
     <!-- Stats summary grid -->
@@ -374,16 +398,10 @@
     <!-- Charts Section -->
     <div class="charts-grid">
         <div class="chart-container">
-            <div class="chart-header">
-                <div class="chart-title">Tempo de Execução Médio (ms)</div>
-            </div>
-            <canvas id="timeChart"></canvas>
+            <div id="timeChart" class="chart-element"></div>
         </div>
         <div class="chart-container">
-            <div class="chart-header">
-                <div class="chart-title">Peso Médio do Caminho</div>
-            </div>
-            <canvas id="weightChart"></canvas>
+            <div id="weightChart" class="chart-element"></div>
         </div>
     </div>
 
@@ -437,90 +455,56 @@
 </div>
 
 <script>
-    let rawData = null;
-    let timeChartInstance = null;
-    let weightChartInstance = null;
+    let averagedData = [];
+    let timeChart = null;
+    let weightChart = null;
 
-    // Detecta se a página foi aberta localmente via file:// para alertar o usuário
-    if (window.location.protocol === 'file:') {
-        document.getElementById('cors-warning').style.display = 'block';
-    }
-
-    // Carrega o JSON resultados_experimento_multi.json
-    async function loadData() {
-        try {
-            const response = await fetch('resultados_experimento_multi.json');
-            if (!response.ok) {
-                throw new Error("Erro ao ler JSON");
-            }
-            rawData = await response.json();
-            initDashboard();
-        } catch (error) {
-            console.error("Erro carregando arquivo:", error);
-            // Se houver falha, tentamos carregar dados simulados para a página não ficar em branco localmente
-            loadFallbackData();
-        }
-    }
-
-    function loadFallbackData() {
-        // Fallback embutido com dados de exemplo da execução real
-        rawData = [
-          {
-            "n": 5,
-            "totalRodadas": 10,
-            "rodadas": Array.from({length: 10}, (_, i) => ({
-                "rodada": i + 1,
-                "backtracking": { "tempoMs": 0.0954, "pesoMaximo": 272, "status": "sucesso" },
-                "guloso": { "tempoMs": 0.0504, "pesoCaminho": 241, "status": "sucesso" },
-                "aco": { "tempoMs": 14.0697, "pesoCaminho": 243, "status": "sucesso" }
-            }))
-          },
-          {
-            "n": 8,
-            "totalRodadas": 10,
-            "rodadas": Array.from({length: 10}, (_, i) => ({
-                "rodada": i + 1,
-                "backtracking": { "tempoMs": 0.7930, "pesoMaximo": 516, "status": "sucesso" },
-                "guloso": { "tempoMs": 0.0138, "pesoCaminho": 465, "status": "sucesso" },
-                "aco": { "tempoMs": 14.8092, "pesoCaminho": 480, "status": "sucesso" }
-            }))
-          },
-          {
-            "n": 10,
-            "totalRodadas": 10,
-            "rodadas": Array.from({length: 10}, (_, i) => ({
-                "rodada": i + 1,
-                "backtracking": { "tempoMs": 8.5020, "pesoMaximo": 775, "status": "sucesso" },
-                "guloso": { "tempoMs": 0.0188, "pesoCaminho": 494, "status": "sucesso" },
-                "aco": { "tempoMs": 4.4168, "pesoCaminho": 775, "status": "sucesso" }
-            }))
-          },
-          {
-            "n": 12,
-            "totalRodadas": 10,
-            "rodadas": Array.from({length: 10}, (_, i) => ({
-                "rodada": i + 1,
-                "backtracking": { "tempoMs": 763.9090, "pesoMaximo": 957, "status": i < 5 ? "sucesso" : "timeout" },
-                "guloso": { "tempoMs": 0.0104, "pesoCaminho": 196, "status": "sucesso" },
-                "aco": { "tempoMs": 7.5425, "pesoCaminho": 933, "status": "sucesso" }
-            }))
-          },
-          {
-            "n": 15,
-            "totalRodadas": 10,
-            "rodadas": Array.from({length: 10}, (_, i) => ({
-                "rodada": i + 1,
-                "backtracking": { "tempoMs": null, "pesoMaximo": null, "status": "timeout" },
-                "guloso": { "tempoMs": 0.4912, "pesoCaminho": 521, "status": "sucesso" },
-                "aco": { "tempoMs": 21.0029, "pesoCaminho": 1091, "status": "sucesso" }
-            }))
-          }
-        ];
+    // Calcula a média das rodadas para cada N antes de gerar os gráficos
+    function calculateAverages() {
+        if (!rawData) return;
         
-        initDashboard();
+        averagedData = rawData.map(d => {
+            // Backtracking (calcula a média dos que não deram timeout)
+            const exactRuns = d.rodadas.filter(r => r.backtracking.status === "sucesso");
+            const hasExact = exactRuns.length > 0;
+            const avgTimeExact = hasExact ? exactRuns.reduce((sum, r) => sum + r.backtracking.tempoMs, 0) / exactRuns.length : null;
+            const avgWeightExact = hasExact ? exactRuns.reduce((sum, r) => sum + r.backtracking.pesoMaximo, 0) / exactRuns.length : null;
+
+            // Guloso
+            const greedyRuns = d.rodadas.filter(r => r.guloso.status === "sucesso");
+            const hasGreedy = greedyRuns.length > 0;
+            const avgTimeGreedy = hasGreedy ? greedyRuns.reduce((sum, r) => sum + r.guloso.tempoMs, 0) / greedyRuns.length : null;
+            const avgWeightGreedy = hasGreedy ? greedyRuns.reduce((sum, r) => sum + r.guloso.pesoCaminho, 0) / greedyRuns.length : null;
+
+            // ACO
+            const acoRuns = d.rodadas.filter(r => r.aco.status === "sucesso");
+            const hasACO = acoRuns.length > 0;
+            const avgTimeACO = hasACO ? acoRuns.reduce((sum, r) => sum + r.aco.tempoMs, 0) / acoRuns.length : null;
+            const avgWeightACO = hasACO ? acoRuns.reduce((sum, r) => sum + r.aco.pesoCaminho, 0) / acoRuns.length : null;
+
+            return {
+                n: d.n,
+                backtracking: {
+                    tempoMs: avgTimeExact,
+                    pesoMaximo: avgWeightExact,
+                    status: hasExact ? "sucesso" : "timeout"
+                },
+                guloso: {
+                    tempoMs: avgTimeGreedy,
+                    pesoCaminho: avgWeightGreedy,
+                    status: hasGreedy ? "sucesso" : "falha"
+                },
+                aco: {
+                    tempoMs: avgTimeACO,
+                    pesoCaminho: avgWeightACO,
+                    status: hasACO ? "sucesso" : "falha"
+                }
+            };
+        });
     }
 
     function initDashboard() {
+        calculateAverages();
         renderCharts();
         
         // Listener de seleção de N
@@ -534,165 +518,189 @@
     }
 
     function renderCharts() {
-        const labels = rawData.map(d => `N = ${d.n}`);
+        const labels = averagedData.map(d => `N = ${d.n}`);
         
-        // Calcular médias de tempo
-        const timesExact = [];
-        const timesGreedy = [];
-        const timesACO = [];
+        const timesExact = averagedData.map(d => d.backtracking.tempoMs);
+        const timesGreedy = averagedData.map(d => d.guloso.tempoMs);
+        const timesACO = averagedData.map(d => d.aco.tempoMs);
         
-        // Calcular médias de pesos
-        const weightsExact = [];
-        const weightsGreedy = [];
-        const weightsACO = [];
+        const weightsExact = averagedData.map(d => d.backtracking.pesoMaximo);
+        const weightsGreedy = averagedData.map(d => d.guloso.pesoCaminho);
+        const weightsACO = averagedData.map(d => d.aco.pesoCaminho);
 
-        rawData.forEach(d => {
-            // Backtracking (calcula a média dos que não deram timeout)
-            const exactRuns = d.rodadas.filter(r => r.backtracking.status === "sucesso");
-            if (exactRuns.length > 0) {
-                const avgTime = exactRuns.reduce((sum, r) => sum + r.backtracking.tempoMs, 0) / exactRuns.length;
-                const avgWeight = exactRuns.reduce((sum, r) => sum + r.backtracking.pesoMaximo, 0) / exactRuns.length;
-                timesExact.push(avgTime);
-                weightsExact.push(avgWeight);
-            } else {
-                timesExact.push(null); // Timeout completo
-                weightsExact.push(null);
-            }
-            
-            // Guloso
-            const greedyRuns = d.rodadas.filter(r => r.guloso.status === "sucesso");
-            const avgTimeGreedy = greedyRuns.reduce((sum, r) => sum + r.guloso.tempoMs, 0) / d.rodadas.length;
-            const avgWeightGreedy = greedyRuns.reduce((sum, r) => sum + r.guloso.pesoCaminho, 0) / greedyRuns.length;
-            timesGreedy.push(avgTimeGreedy);
-            weightsGreedy.push(avgWeightGreedy);
-            
-            // ACO
-            const acoRuns = d.rodadas.filter(r => r.aco.status === "sucesso");
-            const avgTimeACO = acoRuns.reduce((sum, r) => sum + r.aco.tempoMs, 0) / d.rodadas.length;
-            const avgWeightACO = acoRuns.reduce((sum, r) => sum + r.aco.pesoCaminho, 0) / acoRuns.length;
-            timesACO.push(avgTimeACO);
-            weightsACO.push(avgWeightACO);
-        });
-
-        // 1. Gráfico de Tempos (Escala Logarítmica para ver todos os dados)
-        const ctxTime = document.getElementById('timeChart').getContext('2d');
-        timeChartInstance = new Chart(ctxTime, {
-            type: 'line',
-            data: {
-                labels: labels,
-                datasets: [
-                    {
-                        label: 'Backtracking (Exato)',
-                        data: timesExact,
-                        borderColor: '#f43f5e',
-                        backgroundColor: 'rgba(244, 63, 94, 0.1)',
-                        borderWidth: 3,
-                        tension: 0.1,
-                        spanGaps: false
-                    },
-                    {
-                        label: 'Algoritmo Guloso',
-                        data: timesGreedy,
-                        borderColor: '#10b981',
-                        backgroundColor: 'transparent',
-                        borderWidth: 2,
-                        borderDash: [5, 5],
-                        tension: 0.1
-                    },
-                    {
-                        label: 'Colônia de Formigas (ACO)',
-                        data: timesACO,
-                        borderColor: '#a855f7',
-                        backgroundColor: 'rgba(168, 85, 247, 0.1)',
-                        borderWidth: 3,
-                        tension: 0.1
-                    }
-                ]
+        // 1. Gráfico de Tempos (Apache ECharts com Escala Logarítmica)
+        const timeDom = document.getElementById('timeChart');
+        timeChart = echarts.init(timeDom, 'dark', { backgroundColor: 'transparent' });
+        const timeOption = {
+            title: {
+                text: 'Tempo de Execução Médio (ms)',
+                textStyle: { color: '#f8fafc', fontFamily: 'Outfit', fontSize: 16 }
             },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    y: {
-                        type: 'logarithmic',
-                        title: { display: true, text: 'Milissegundos (Escala Log)', color: '#94a3b8' },
-                        ticks: {
-                            color: '#94a3b8',
-                            callback: function (value, index, values) {
-                                return value + " ms";
-                            }
-                        },
-                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
-                    },
-                    x: {
-                        ticks: { color: '#94a3b8' },
-                        grid: { display: false }
+            tooltip: {
+                trigger: 'axis',
+                backgroundColor: '#0f172a',
+                borderColor: 'rgba(255,255,255,0.1)',
+                textStyle: { color: '#f8fafc' },
+                valueFormatter: (value) => value !== null && value !== undefined ? value.toFixed(4) + ' ms' : 'Timeout'
+            },
+            legend: {
+                data: ['Backtracking (Exato)', 'Algoritmo Guloso', 'Colônia de Formigas (ACO)'],
+                bottom: 0,
+                textStyle: { color: '#94a3b8' }
+            },
+            grid: {
+                left: '3%',
+                right: '4%',
+                bottom: '12%',
+                top: '18%',
+                containLabel: true
+            },
+            xAxis: {
+                type: 'category',
+                boundaryGap: true,
+                data: labels,
+                axisLabel: { color: '#94a3b8' },
+                axisLine: { lineStyle: { color: 'rgba(255, 255, 255, 0.1)' } }
+            },
+            yAxis: {
+                type: 'log',
+                name: 'ms',
+                nameTextStyle: { color: '#94a3b8' },
+                axisLabel: {
+                    color: '#94a3b8',
+                    formatter: function(value) {
+                        return value + ' ms';
                     }
                 },
-                plugins: {
-                    legend: { labels: { color: '#f8fafc' } }
-                }
-            }
-        });
-
-        // 2. Gráfico de Pesos (Barras agrupadas)
-        const ctxWeight = document.getElementById('weightChart').getContext('2d');
-        weightChartInstance = new Chart(ctxWeight, {
-            type: 'bar',
-            data: {
-                labels: labels,
-                datasets: [
-                    {
-                        label: 'Backtracking',
-                        data: weightsExact,
-                        backgroundColor: '#f43f5e',
-                        borderRadius: 4
-                    },
-                    {
-                        label: 'Guloso',
-                        data: weightsGreedy,
-                        backgroundColor: '#10b981',
-                        borderRadius: 4
-                    },
-                    {
-                        label: 'Colônia de Formigas (ACO)',
-                        data: weightsACO,
-                        backgroundColor: '#a855f7',
-                        borderRadius: 4
-                    }
-                ]
+                axisLine: { lineStyle: { color: 'rgba(255, 255, 255, 0.1)' } },
+                splitLine: { lineStyle: { color: 'rgba(255, 255, 255, 0.05)' } }
             },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    y: {
-                        title: { display: true, text: 'Peso Total', color: '#94a3b8' },
-                        ticks: { color: '#94a3b8' },
-                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
-                    },
-                    x: {
-                        ticks: { color: '#94a3b8' },
-                        grid: { display: false }
+            series: [
+                {
+                    name: 'Backtracking (Exato)',
+                    type: 'line',
+                    data: timesExact,
+                    connectNulls: false,
+                    symbol: 'circle',
+                    symbolSize: 8,
+                    lineStyle: { width: 3 },
+                    itemStyle: { color: '#f43f5e' }
+                },
+                {
+                    name: 'Algoritmo Guloso',
+                    type: 'line',
+                    data: timesGreedy,
+                    symbol: 'circle',
+                    symbolSize: 6,
+                    lineStyle: { width: 2, type: 'dashed' },
+                    itemStyle: { color: '#10b981' }
+                },
+                {
+                    name: 'Colônia de Formigas (ACO)',
+                    type: 'line',
+                    data: timesACO,
+                    symbol: 'circle',
+                    symbolSize: 8,
+                    lineStyle: { width: 3 },
+                    itemStyle: { color: '#a855f7' }
+                }
+            ]
+        };
+        timeChart.setOption(timeOption);
+
+        // 2. Gráfico de Pesos (Apache ECharts com Barras agrupadas)
+        const weightDom = document.getElementById('weightChart');
+        weightChart = echarts.init(weightDom, 'dark', { backgroundColor: 'transparent' });
+        const weightOption = {
+            title: {
+                text: 'Peso Médio do Caminho',
+                textStyle: { color: '#f8fafc', fontFamily: 'Outfit', fontSize: 16 }
+            },
+            tooltip: {
+                trigger: 'axis',
+                backgroundColor: '#0f172a',
+                borderColor: 'rgba(255,255,255,0.1)',
+                textStyle: { color: '#f8fafc' },
+                valueFormatter: (value) => value !== null && value !== undefined ? value.toFixed(1) : 'Timeout'
+            },
+            legend: {
+                data: ['Backtracking', 'Guloso', 'Colônia de Formigas (ACO)'],
+                bottom: 0,
+                textStyle: { color: '#94a3b8' }
+            },
+            grid: {
+                left: '3%',
+                right: '4%',
+                bottom: '12%',
+                top: '18%',
+                containLabel: true
+            },
+            xAxis: {
+                type: 'category',
+                data: labels,
+                axisLabel: { color: '#94a3b8' },
+                axisLine: { lineStyle: { color: 'rgba(255, 255, 255, 0.1)' } }
+            },
+            yAxis: {
+                type: 'value',
+                name: 'Peso',
+                nameTextStyle: { color: '#94a3b8' },
+                axisLabel: { color: '#94a3b8' },
+                axisLine: { lineStyle: { color: 'rgba(255, 255, 255, 0.1)' } },
+                splitLine: { lineStyle: { color: 'rgba(255, 255, 255, 0.05)' } }
+            },
+            series: [
+                {
+                    name: 'Backtracking',
+                    type: 'bar',
+                    barGap: '10%',
+                    barCategoryGap: '30%',
+                    data: weightsExact,
+                    itemStyle: {
+                        color: '#f43f5e',
+                        borderRadius: [4, 4, 0, 0]
                     }
                 },
-                plugins: {
-                    legend: { labels: { color: '#f8fafc' } }
+                {
+                    name: 'Guloso',
+                    type: 'bar',
+                    data: weightsGreedy,
+                    itemStyle: {
+                        color: '#10b981',
+                        borderRadius: [4, 4, 0, 0]
+                    }
+                },
+                {
+                    name: 'Colônia de Formigas (ACO)',
+                    type: 'bar',
+                    data: weightsACO,
+                    itemStyle: {
+                        color: '#a855f7',
+                        borderRadius: [4, 4, 0, 0]
+                    }
                 }
-            }
+            ]
+        };
+        weightChart.setOption(weightOption);
+
+        // Resize charts on window resize
+        window.addEventListener('resize', () => {
+            timeChart.resize();
+            weightChart.resize();
         });
     }
 
     function updateTable(nVal) {
         const config = rawData.find(d => d.n === nVal);
         const tbody = document.getElementById('table-body');
-        tbody.innerHTML = '';
+        
+        if (!config) {
+            tbody.innerHTML = '';
+            return;
+        }
 
-        if (!config) return;
-
+        let htmlContent = '';
         config.rodadas.forEach(r => {
-            const tr = document.createElement('tr');
-            
             // Formatando exato
             const btTime = r.backtracking.tempoMs !== null ? `${r.backtracking.tempoMs.toFixed(3)} ms` : "-";
             const btWeight = r.backtracking.pesoMaximo !== null ? r.backtracking.pesoMaximo : "-";
@@ -714,25 +722,27 @@
                 ? `<span class="badge badge-sucesso">OK</span>` 
                 : `<span class="badge badge-timeout">Falha</span>`;
 
-            tr.innerHTML = `
-                <td style="text-align: center; font-weight: 600;">${r.rodada}</td>
-                <td>${btTime}</td>
-                <td style="font-weight: 500; color: #fb7185;">${btWeight}</td>
-                <td style="text-align: center;">${btStatus}</td>
-                <td>${glTime}</td>
-                <td style="font-weight: 500; color: #34d399;">${glWeight}</td>
-                <td style="text-align: center;">${glStatus}</td>
-                <td>${acTime}</td>
-                <td style="font-weight: 500; color: #c084fc;">${acWeight}</td>
-                <td style="text-align: center;">${acStatus}</td>
+            htmlContent += `
+                <tr>
+                    <td style="text-align: center; font-weight: 600;">${r.rodada}</td>
+                    <td>${btTime}</td>
+                    <td style="font-weight: 500; color: #fb7185;">${btWeight}</td>
+                    <td style="text-align: center;">${btStatus}</td>
+                    <td>${glTime}</td>
+                    <td style="font-weight: 500; color: #34d399;">${glWeight}</td>
+                    <td style="text-align: center;">${glStatus}</td>
+                    <td>${acTime}</td>
+                    <td style="font-weight: 500; color: #c084fc;">${acWeight}</td>
+                    <td style="text-align: center;">${acStatus}</td>
+                </tr>
             `;
-            
-            tbody.appendChild(tr);
         });
+        
+        tbody.innerHTML = htmlContent;
     }
 
-    // Inicia o carregamento dos dados
-    window.onload = loadData;
+    // Inicia o dashboard diretamente usando os dados importados de resultados.js
+    window.onload = initDashboard;
 </script>
 
 </body>
